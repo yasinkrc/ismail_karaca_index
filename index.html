@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteMind Kocaeli | Mikro Mobilite Dijital İkizi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for richer visuals -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Tailwind Configuration */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', /* Darker, professional blue */
+                        'secondary-green': '#059669', /* Deep, sustainable green */
+                        'dark-bg': '#0f172a',
+                        'light-text': '#f1f5f9',
+                        'accent-yellow': '#facc15',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideIn: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+
+        /* Custom Styles for Animation and Design */
+        .hero-bg {
+            background: radial-gradient(circle at top left, #1e40af 0%, #059669 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .digital-twin-box {
+            position: relative;
+            background-color: #1c2e4a;
+            border: 1px solid #1e40af;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.5);
+            overflow: hidden;
+        }
+
+        .data-stream::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(5, 150, 105, 0) 50%, rgba(5, 150, 105, 0.2) 100%);
+            animation: stream-flow 6s linear infinite;
+        }
+
+        @keyframes stream-flow {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Utility for scroll observation */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark-bg">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-extrabold text-primary-blue flex items-center">
+                <i data-lucide="bike" class="w-6 h-6 mr-2 text-secondary-green"></i>
+                RouteMind <span class="text-secondary-green">Kocaeli</span>
+            </div>
+            <nav class="space-x-8 hidden md:flex items-center">
+                <a href="#vatandas" class="text-gray-600 hover:text-primary-blue font-medium transition duration-300">Vatandaş İçin</a>
+                <a href="#belediye" class="text-gray-600 hover:text-primary-blue font-medium transition duration-300">Dijital İkiz</a>
+                <a href="#etki" class="text-gray-600 hover:text-primary-blue font-medium transition duration-300">Etki Analizi</a>
+                <a href="#teknoloji" class="text-gray-600 hover:text-primary-blue font-medium transition duration-300">Mimari</a>
+                <button class="bg-secondary-green text-white px-5 py-2.5 rounded-full hover:bg-opacity-80 transition duration-300 shadow-lg transform hover:scale-105">Pilot Programa Başvur</button>
+            </nav>
+            <!-- Mobile Menu Placeholder -->
+            <button class="md:hidden text-primary-blue">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-24 md:py-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 animate-slide-in">
+                Akıllı Şehirler İçin <span class="text-accent-yellow block md:inline-block">Dijital Mobilite Zekası</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 opacity-0 animate-slide-in delay-1">
+                Kocaeli'nin Mikro Mobilite Ekosistemini Gerçek Zamanlı Veri ve Teşviklerle Dönüştürüyoruz.
+            </p>
+            <div class="space-x-4 opacity-0 animate-slide-in delay-2 flex justify-center">
+                <a href="#vatandas" class="inline-flex items-center bg-light-text text-primary-blue font-bold px-10 py-4 rounded-full shadow-2xl hover:bg-gray-200 transition duration-300 transform hover:scale-105">
+                    <i data-lucide="map-pin" class="w-5 h-5 mr-2"></i> Rota Planla
+                </a>
+                <a href="#belediye" class="inline-flex items-center border-2 border-white text-white font-semibold px-10 py-4 rounded-full hover:bg-white/10 transition duration-300 transform hover:scale-105">
+                    <i data-lucide="database" class="w-5 h-5 mr-2"></i> Veri Gücü
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Features Section (Vatandaş) -->
+    <section id="vatandas" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-secondary-green font-semibold uppercase tracking-wider">KULLANICI DENEYİMİ</span>
+                <h2 class="text-4xl font-bold mt-2 text-gray-800">Sürdürülebilir Ulaşımı Eğlenceli Hale Getiriyoruz</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <!-- Feature 1: Rota Planlama -->
+                <div class="reveal-on-scroll delay-1 bg-white p-8 rounded-2xl shadow-xl border-t-4 border-primary-blue hover:shadow-2xl hover:translate-y-[-5px] transition duration-500 group">
+                    <i data-lucide="navigation-2" class="w-10 h-10 mb-4 text-primary-blue group-hover:text-secondary-green transition"></i>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Akıllı Rota Optimizasyonu</h3>
+                    <p class="text-gray-600">PostGIS mekansal analiz gücüyle, sadece en kısa değil, aynı zamanda en az eğimli, en güvenli ve en az kirlilik yaratan rotaları hesaplarız. Engelsiz rotalar önceliklendirilir.</p>
+                    
+                    <!-- NEW GEMINI FEATURE 1 BUTTON -->
+                    <button onclick="simulateRouteAnalysis()" id="routeAnalysisBtn" class="mt-4 w-full text-sm flex items-center justify-center bg-accent-yellow text-dark-bg font-bold px-4 py-2 rounded-full hover:bg-yellow-400 transition duration-300">
+                        <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Rota Analizi ve Açıklaması
+                    </button>
+                </div>
+                
+                <!-- Feature 2: Gamification -->
+                <div class="reveal-on-scroll delay-2 bg-white p-8 rounded-2xl shadow-xl border-t-4 border-secondary-green hover:shadow-2xl hover:translate-y-[-5px] transition duration-500 group">
+                    <i data-lucide="medal" class="w-10 h-10 mb-4 text-secondary-green group-hover:text-primary-blue transition"></i>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Move-to-Earn (Puan ve Ödül)</h3>
+                    <p class="text-gray-600">Sürdürülebilir her yolculuk puan demektir. Kullanıcıları mikro mobiliteye teşvik eden dinamik bir ödül sistemi (yerel indirimler, ücretsiz dakika) sunarız. **CO₂ Azaltım Skorunuzu** canlı takip edin.</p>
+                </div>
+                
+                <!-- Feature 3: Gerçek Zamanlı Bilgi -->
+                <div class="reveal-on-scroll delay-3 bg-white p-8 rounded-2xl shadow-xl border-t-4 border-accent-yellow hover:shadow-2xl hover:translate-y-[-5px] transition duration-500 group">
+                    <i data-lucide="bolt" class="w-10 h-10 mb-4 text-accent-yellow group-hover:text-primary-blue transition"></i>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Anlık Park ve Şarj Durumu</h3>
+                    <p class="text-gray-600">WebSocket ile gerçek zamanlı veri akışı sayesinde, en yakın park ve şarj istasyonlarının doluluk ve çalışma durumunu mobil uygulamanızdan (PWA) anında öğrenin.</p>
+                </div>
+                
+                <!-- Analysis Output Display -->
+                <div id="routeAnalysisOutput" class="md:col-span-3 reveal-on-scroll mt-8 p-6 bg-primary-blue/10 rounded-xl shadow-inner border border-primary-blue/20 hidden">
+                    <h4 class="text-xl font-bold text-primary-blue mb-3 flex items-center"><i data-lucide="clipboard-check" class="w-5 h-5 mr-2"></i> Rota Analiz Raporu</h4>
+                    <p id="routeAnalysisText" class="text-gray-700"></p>
+                    <div id="routeAnalysisSources" class="mt-3 text-xs text-gray-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Twin Section (Belediye) -->
+    <section id="belediye" class="py-24 bg-dark-bg text-light-text">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accent-yellow font-semibold uppercase tracking-wider">KURUMSAL ZEKA</span>
+                <h2 class="text-4xl font-bold mt-2 text-white">RouteMind Dijital İkizi: Şehri Simüle Edin</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Column: Data Visualization (Digital Twin Placeholder) -->
+                <div class="md:col-span-6 sticky top-20 reveal-on-scroll">
+                    <div class="digital-twin-box w-full h-96 rounded-2xl p-6 flex items-center justify-center text-center">
+                        <div class="data-stream absolute inset-0 rounded-2xl"></div>
+                        <div class="relative z-10 space-y-4">
+                            <i data-lucide="layers-3" class="w-12 h-12 text-secondary-green animate-pulse-slow"></i>
+                            <h4 class="text-2xl font-bold text-white">Canlı Simülasyon Ekranı</h4>
+                            <p class="text-gray-400">PostGIS ve ML entegrasyonu ile mikro mobilite trafiğinin, talep ve arz dengesinin dinamik haritaları. **(Dijital İkiz Görselleştirme)**</p>
+                            
+                            <!-- NEW GEMINI FEATURE 2 BUTTON -->
+                            <button onclick="simulateScenarioAnalysis()" id="scenarioAnalysisBtn" class="mt-4 text-sm flex items-center mx-auto bg-primary-blue text-white font-bold px-4 py-2 rounded-full hover:bg-primary-blue/80 transition duration-300">
+                                <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Senaryo Sonuçlarını Raporla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Features and Decision Support -->
+                <div class="md:col-span-6 space-y-12">
+                    
+                    <div class="reveal-on-scroll delay-1 p-6 bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-semibold mb-2 text-primary-blue flex items-center"><i data-lucide="trending-up" class="w-6 h-6 mr-3 text-secondary-green"></i> Talep Tahmini ve Isı Haritaları</h3>
+                        <p class="text-gray-300">Basit ML Servisleri, tarihsel veriyi (saatlik/mevsimsel) analiz ederek mikro mobilite talebinin anlık ve gelecekteki yoğunluğunu tahmin eder. Bu, kaynaklarınızı (araç/personel) en verimli şekilde dağıtmanızı sağlar.</p>
+                    </div>
+
+                    <div class="reveal-on-scroll delay-2 p-6 bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-semibold mb-2 text-primary-blue flex items-center"><i data-lucide="sigma" class="w-6 h-6 mr-3 text-secondary-green"></i> Senaryo Simülasyonu (What-If Analysis)</h3>
+                        <p class="text-gray-300">Yeni bir bisiklet yolu, düşük emisyon bölgesi veya park yasağının şehir trafiği, sürdürülebilirlik ve kullanıcı memnuniyeti üzerindeki etkisini canlı veriler üzerinden test edin. Yatırım riskini sıfırlayın.</p>
+                    </div>
+                    
+                    <div class="reveal-on-scroll delay-3 p-6 bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-semibold mb-2 text-primary-blue flex items-center"><i data-lucide="wheelchair" class="w-6 h-6 mr-3 text-secondary-green"></i> Kapsayıcılık ve Erişilebilirlik Skoru</h3>
+                        <p class="text-gray-300">Belediye CBS verisi ve kullanıcı geri bildirimlerini birleştirerek şehrin her bir yol segmenti için anlık erişilebilirlik skorları üretir. Bu sayede engelsiz ulaşım altyapısı iyileştirme öncelikleri belirlenir.</p>
+                    </div>
+                </div>
+                
+                <!-- Analysis Output Display -->
+                <div id="scenarioAnalysisOutput" class="md:col-span-12 reveal-on-scroll mt-8 p-6 bg-secondary-green/10 rounded-xl shadow-inner border border-secondary-green/20 hidden">
+                    <h4 class="text-xl font-bold text-secondary-green mb-3 flex items-center"><i data-lucide="file-text" class="w-5 h-5 mr-2"></i> Resmi Senaryo Raporu ve Öneriler</h4>
+                    <p id="scenarioAnalysisText" class="text-gray-300"></p>
+                    <div id="scenarioAnalysisSources" class="mt-3 text-xs text-gray-400"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Impact Counter Section (Etki Analizi) -->
+    <section id="etki" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-primary-blue font-semibold uppercase tracking-wider">ÖLÇÜLEBİLİR SONUÇLAR</span>
+            <h2 class="text-4xl font-bold mt-2 text-gray-800 mb-12">Kocaeli'ye Sağladığımız Kanıtlanabilir Etki</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <!-- Metric 1: CO2 Azaltımı -->
+                <div class="reveal-on-scroll delay-1 p-8 bg-secondary-green/10 rounded-xl shadow-lg border-b-4 border-secondary-green">
+                    <div class="text-5xl font-extrabold text-secondary-green mb-2" data-target="43.5">0</div>
+                    <p class="text-xl font-semibold text-gray-800">Ton Yıllık CO₂ Azaltımı</p>
+                    <p class="text-sm text-gray-500 mt-1">Sürdürülebilir rotalarla elde edilen tahmini değer.</p>
+                </div>
+                
+                <!-- Metric 2: Kullanım Artışı -->
+                <div class="reveal-on-scroll delay-2 p-8 bg-primary-blue/10 rounded-xl shadow-lg border-b-4 border-primary-blue">
+                    <div class="text-5xl font-extrabold text-primary-blue mb-2" data-target="25">0%</div>
+                    <p class="text-xl font-semibold text-gray-800">Mikro Mobilite Kullanım Artışı</p>
+                    <p class="text-sm text-gray-500 mt-1">Teşvik ve gamification ile beklenen oran.</p>
+                </div>
+                
+                <!-- Metric 3: Rota Verimliliği -->
+                <div class="reveal-on-scroll delay-3 p-8 bg-accent-yellow/10 rounded-xl shadow-lg border-b-4 border-accent-yellow">
+                    <div class="text-5xl font-extrabold text-accent-yellow mb-2" data-target="15">0%</div>
+                    <p class="text-xl font-semibold text-gray-800">Ortalama Rota Süresi Azalımı</p>
+                    <p class="text-sm text-gray-500 mt-1">Akıllı rota optimizasyonu ile sağlanan verimlilik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="teknoloji" class="py-24 bg-gray-900 text-light-text">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-secondary-green font-semibold uppercase tracking-wider">TEKNİK VİZYON</span>
+                <h2 class="text-4xl font-bold mt-2 text-white">Gelişmiş Teknolojik Mimari</h2>
+                <p class="text-gray-400 mt-4 max-w-3xl mx-auto">Projemiz, modern, tam yığın (Full Stack) ve mekansal veriye odaklanmış mimarisi sayesinde hem performanslı hem de ölçeklenebilirdir.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tech 1: Frontend -->
+                <div class="reveal-on-scroll delay-1 bg-gray-800 p-6 rounded-xl shadow-xl hover:shadow-primary-blue/70 transition duration-300 transform hover:scale-[1.03]">
+                    <i data-lucide="smartphone" class="w-8 h-8 mb-3 text-primary-blue"></i>
+                    <h4 class="text-xl font-bold mb-2 text-white">Kullanıcı Arayüzü (React/PWA)</h4>
+                    <p class="text-sm text-gray-400">Next.js altyapısı ve PWA ile **yerel uygulama kalitesinde** mobil deneyim. Hızlı yükleme, çevrimdışı erişim ve anlık bildirimler.</p>
+                </div>
+                <!-- Tech 2: Backend -->
+                <div class="reveal-on-scroll delay-2 bg-gray-800 p-6 rounded-xl shadow-xl hover:shadow-secondary-green/70 transition duration-300 transform hover:scale-[1.03]">
+                    <i data-lucide="server" class="w-8 h-8 mb-3 text-secondary-green"></i>
+                    <h4 class="text-xl font-bold mb-2 text-white">Gerçek Zamanlı API (Node.js/WS)</h4>
+                    <p class="text-sm text-gray-400">Node.js (Express) ile hafif ve hızlı API'lar. **WebSocket** üzerinden operatör verilerinin ve harita güncellemelerinin anlık akışı.</p>
+                </div>
+                <!-- Tech 3: Spatial Database -->
+                <div class="reveal-on-scroll delay-3 bg-gray-800 p-6 rounded-xl shadow-xl hover:shadow-accent-yellow/70 transition duration-300 transform hover:scale-[1.03]">
+                    <i data-lucide="map" class="w-8 h-8 mb-3 text-accent-yellow"></i>
+                    <h4 class="text-xl font-bold mb-2 text-white">Mekansal Veritabanı (PostGIS)</h4>
+                    <p class="text-sm text-gray-400">PostGIS uzantısı ile coğrafi verileri saklama ve rota/erişilebilirlik analizleri gibi karmaşık mekansal sorguları doğrudan veritabanı seviyesinde çözme.</p>
+                </div>
+                <!-- Tech 4: Intelligence -->
+                <div class="reveal-on-scroll delay-4 bg-gray-800 p-6 rounded-xl shadow-xl hover:shadow-primary-blue/70 transition duration-300 transform hover:scale-[1.03]">
+                    <i data-lucide="cpu" class="w-8 h-8 mb-3 text-primary-blue"></i>
+                    <h4 class="text-xl font-bold mb-2 text-white">Karar Zekası (ML Servisleri)</h4>
+                    <p class="text-sm text-gray-400">Basit makine öğrenimi modelleri (Time Series, Regresyon) ile talep tahmini, dağıtım optimizasyonu ve simülasyon çıktılarının üretilmesi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-2 text-lg font-semibold">&copy; 2025 RouteMind Kocaeli. Bir Akıllı Mobilite Girişimi.</p>
+            <p class="text-sm">Ford Otosan, Driventure ve Kocaeli Büyükşehir Belediyesi iş birliği ile geleceğe yön veriyoruz.</p>
+            <div class="mt-4 text-sm space-x-4">
+                <a href="#" class="hover:text-white transition">Gizlilik Politikası</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-white transition">Kullanım Şartları</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide Icons Render
+        lucide.createIcons();
+        
+        // Gemini API Configuration (Leave apiKey as empty string)
+        const GEMINI_MODEL = "gemini-2.5-flash-preview-09-2025";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=`;
+        const apiKey = ""; 
+
+        // Utility for making API calls with exponential backoff
+        async function fetchWithRetry(url, payload, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        return response.json();
+                    } else if (response.status === 429) { // Too Many Requests
+                        if (i < retries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                            continue;
+                        }
+                    }
+                    throw new Error(`API Error: ${response.statusText}`);
+                } catch (error) {
+                    console.error("Fetch attempt failed:", error);
+                    if (i === retries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        /**
+         * Feature 1: Simulates Route Analysis for citizens using Gemini.
+         */
+        async function simulateRouteAnalysis() {
+            const outputDiv = document.getElementById('routeAnalysisOutput');
+            const outputText = document.getElementById('routeAnalysisText');
+            const outputSources = document.getElementById('routeAnalysisSources');
+            const button = document.getElementById('routeAnalysisBtn');
+            
+            // Simulated Route Data (would come from PostGIS/backend)
+            const routeData = {
+                departure: "İzmit Tren İstasyonu",
+                destination: "Kocaeli Üniversitesi Umuttepe Kampüsü",
+                distanceKm: 9.2,
+                timeMin: 35,
+                co2ReductionPercent: 75,
+                elevationGainMeters: 180,
+                safetyScore: "7/10 (Okul çevresi hariç orta)",
+                bikeLaneCoverage: "3.5 km",
+                currentWeather: "Güneşli, 22°C"
+            };
+
+            const userQuery = `Bu mikro mobilite rotası için (Başlangıç: ${routeData.departure}, Bitiş: ${routeData.destination}, Mesafe: ${routeData.distanceKm} km, Yokuş Tırmanışı: ${routeData.elevationGainMeters} metre), kullanıcıya özel, teşvik edici ve dikkat çekici tek paragraflık bir rota analizi yaz. Mutlaka şu bilgileri dahil et: güvenlik, yokuş zorluğu, hava durumu ve çevresel faydası (%${routeData.co2ReductionPercent} CO₂ azaltımı).`;
+            
+            outputDiv.classList.remove('hidden');
+            outputText.innerHTML = '<span class="text-accent-yellow flex items-center"><i data-lucide="loader" class="w-4 h-4 mr-2 animate-spin"></i> Analiz oluşturuluyor...</span>';
+            outputSources.innerHTML = '';
+            button.disabled = true;
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: "Sen, kentsel mobilite ve sürdürülebilirlik konularında uzman, kullanıcıyı teşvik eden bir yolculuk asistanısın. Cevabın 3 cümleyi geçmemelidir." }]
+                    },
+                    tools: [{ "google_search": {} }] // Use search for current weather/general info grounding
+                };
+                
+                const result = await fetchWithRetry(API_URL + apiKey, payload);
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    let sourcesHtml = '';
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        const sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+
+                        if (sources.length > 0) {
+                            sourcesHtml = 'Kaynaklar: ' + sources.map(s => `<a href="${s.uri}" target="_blank" class="underline hover:text-primary-blue/80">${s.title}</a>`).join(', ');
+                        }
+                    }
+
+                    outputText.innerHTML = text;
+                    outputSources.innerHTML = sourcesHtml;
+                } else {
+                    outputText.innerHTML = 'Rota analizi oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin.';
+                }
+            } catch (error) {
+                outputText.innerHTML = 'API bağlantısında bir hata oluştu.';
+                console.error("Gemini API Error for Route Analysis:", error);
+            } finally {
+                button.disabled = false;
+                lucide.createIcons(); // Re-render icons after DOM update
+            }
+        }
+
+        /**
+         * Feature 2: Simulates Scenario Analysis for municipalities using Gemini.
+         */
+        async function simulateScenarioAnalysis() {
+            const outputDiv = document.getElementById('scenarioAnalysisOutput');
+            const outputText = document.getElementById('scenarioAnalysisText');
+            const outputSources = document.getElementById('scenarioAnalysisSources');
+            const button = document.getElementById('scenarioAnalysisBtn');
+            
+            // Simulated Scenario Data (would come from Digital Twin simulation)
+            const scenarioData = {
+                scenarioName: "Körfez Mah. - Sanayi Mah. Bisiklet Yolu Yapımı",
+                metrics: [
+                    { name: "Yıllık CO₂ Azaltımı", value: "43.5 Ton", baseline: "0 Ton" },
+                    { name: "Kullanım Artışı (Haftalık)", value: "2500 yolculuk", baseline: "0" },
+                    { name: "Ortalama Rota Süresi Azalımı", value: "15%", baseline: "0%" },
+                    { name: "Proje Maliyeti", value: "850.000 TL", baseline: "0 TL" },
+                ],
+                summary: "Yeni bisiklet yolu güzergahı, üniversite öğrenci trafiği ve organize sanayi bölgesindeki ulaşımı optimize ederek verimliliği maksimize etmektedir. Maliyet/fayda oranı oldukça yüksektir."
+            };
+
+            const metricsList = scenarioData.metrics.map(m => `- ${m.name}: ${m.value}`).join('\n');
+            
+            const systemPrompt = "Sen, kentsel planlama ve finansal analiz uzmanı olan bir ürün yöneticisisin. Verilen simülasyon sonuçlarını, yatırımcılara ve belediye başkanlığına sunulabilecek, net, analitik, resmi dilde ve ikna edici bir rapora dönüştür. Rapor, bir Giriş, Bulgular, Değerlendirme ve İki Somut Öneri içermelidir.";
+            
+            const userQuery = `Lütfen aşağıdaki simülasyon sonuçlarını resmi bir rapora dönüştürün:\n\nSenaryo: ${scenarioData.scenarioName}\nÖzet: ${scenarioData.summary}\nMetrikler:\n${metricsList}`;
+            
+            outputDiv.classList.remove('hidden');
+            outputText.innerHTML = '<span class="text-accent-yellow flex items-center"><i data-lucide="loader" class="w-4 h-4 mr-2 animate-spin"></i> Rapor oluşturuluyor, lütfen bekleyin...</span>';
+            outputSources.innerHTML = '';
+            button.disabled = true;
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    tools: [{ "google_search": {} }] // Use search for grounding on official language/style
+                };
+                
+                const result = await fetchWithRetry(API_URL + apiKey, payload);
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    
+                    // The output text is styled for dark background in the scenario section
+                    outputText.classList.remove('text-gray-700');
+                    outputText.classList.add('text-gray-300', 'whitespace-pre-wrap'); 
+                    outputText.innerHTML = text; // Pre-wrap respects newlines from LLM for better report structure
+                    
+                    // No need to display external sources for an internal simulation report
+                    outputSources.innerHTML = ''; 
+                } else {
+                    outputText.innerHTML = 'Senaryo raporu oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin.';
+                }
+            } catch (error) {
+                outputText.innerHTML = 'API bağlantısında bir hata oluştu.';
+                console.error("Gemini API Error for Scenario Analysis:", error);
+            } finally {
+                button.disabled = false;
+                lucide.createIcons(); // Re-render icons after DOM update
+            }
+        }
+
+        // 1. Scroll Reveal Animation Logic (Reveal-on-Scroll)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1 // %10'u görünce tetikle
+        });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // 2. Simulated Number Counter Animation
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                
+                let currentValue = start + progress * (end - start);
+                
+                // Handling decimal for the first metric (43.5)
+                if (obj.hasAttribute('data-decimal')) {
+                    obj.innerHTML = currentValue.toFixed(1);
+                } else {
+                    obj.innerHTML = Math.floor(currentValue) + "%";
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const targetValue = parseFloat(entry.target.getAttribute('data-target'));
+                    const isDecimal = entry.target.innerHTML.includes('.'); // Check if initial value should be decimal
+                    
+                    if (isDecimal) {
+                         entry.target.setAttribute('data-decimal', 'true');
+                    }
+
+                    // Start counter animation
+                    animateValue(entry.target, 0, targetValue, 2000); // 2 seconds duration
+                }
+            });
+        }, {
+            threshold: 0.5 // %50'si görünce tetikle
+        });
+
+        // Initialize counters (first one is decimal, others are percentage)
+        document.querySelectorAll('[data-target]').forEach((obj, index) => {
+            if (index === 0) {
+                obj.innerHTML = "0.0"; // Initial state for decimal
+            } else {
+                 obj.innerHTML = "0%";
+            }
+            counterObserver.observe(obj);
+        });
+        
+    </script>
+
+</body>
+</html>
